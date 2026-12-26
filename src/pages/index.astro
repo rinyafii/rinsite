@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BaseCard from "../components/cards/Base.astro";
 import BaseButton from '../components/buttons/ButtonStd.astro';
-const allPosts = await Astro.glob('../pages/posts/*.md');
+const allPosts = Object.values(import.meta.glob('./posts/*.md', { eager: true }));
 const pageTitle = "home";
 ---
 
